@@ -336,9 +336,9 @@ app.innerHTML = `
         <div style="color:var(--cream-lite);font-size:14px;">${PROFILE.role} · @${PROFILE.handle}</div>
       </div>
       <div class="menu-socials">
+        <a href="mailto:${PROFILE.email}" class="menu-pill">EMAIL ↗</a>
+        <a href="${PROFILE.personalInstagramUrl}" target="_blank" rel="noopener noreferrer" class="menu-pill">INSTAGRAM (@anan.d.jpeg) ↗</a>
         <a href="${PROFILE.githubUrl}" target="_blank" rel="noopener noreferrer" class="menu-pill">GITHUB ↗</a>
-        <a href="${PROFILE.instagramUrl}" target="_blank" rel="noopener noreferrer" class="menu-pill">INSTAGRAM (@liverofresh.gkp) ↗</a>
-        <a href="https://vypaar-eight.vercel.app" target="_blank" rel="noopener noreferrer" class="menu-pill">VYAPARPE ↗</a>
       </div>
     </div>
   </nav>
@@ -634,13 +634,12 @@ app.innerHTML = `
       </button>
 
       <div class="monster-footer-bar">
-        <div>© 2026 ${PROFILE.name} (@${PROFILE.handle})</div>
+        <div>© 2026 ${PROFILE.name} · <a href="mailto:${PROFILE.email}" style="text-decoration:underline;">${PROFILE.email}</a></div>
         <div class="footer-links">
           <a href="#projects">Projects</a>
           <a href="#reels">Reels</a>
-          <a href="#services">Skills</a>
-          <a href="#stack">Stack</a>
-          <a href="${PROFILE.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="mailto:${PROFILE.email}">Email ↗</a>
+          <a href="${PROFILE.personalInstagramUrl}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
           <a href="${PROFILE.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
         <button class="back-top" id="backTopBtn" type="button">Back to top ↑</button>
@@ -654,13 +653,13 @@ app.innerHTML = `
       <div class="talk-modal-head">
         <div>
           <span class="eyebrow" style="margin-bottom:8px;">OPEN TO WORK &amp; COLLABS</span>
-          <h3 class="talk-modal-title" id="talkModalTitle">Let’s Build Together</h3>
+          <h3 class="talk-modal-title" id="talkModalTitle">Let’s Connect</h3>
         </div>
         <button type="button" class="talk-close-btn" id="talkCloseBtn" aria-label="Close modal">✕</button>
       </div>
 
       <p style="font-size:15px;color:var(--green-lite);margin-bottom:14px;">
-        Pick what you’re looking for and jump straight to my GitHub or Instagram:
+        Pick a topic and reach out directly via Email or Instagram:
       </p>
 
       <div class="talk-topics" id="talkTopics">
@@ -675,15 +674,44 @@ app.innerHTML = `
       </div>
 
       <div class="talk-actions">
-        <a href="${PROFILE.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          GitHub (@${PROFILE.handle}) ↗
+        <a href="mailto:${PROFILE.email}?subject=Portfolio%20Inquiry" class="btn btn-primary">
+          Email Me ↗
         </a>
-        <a href="${PROFILE.instagramUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          Instagram (@liverofresh.gkp) ↗
+        <a href="${PROFILE.personalInstagramUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          Instagram (@anan.d.jpeg) ↗
+        </a>
+        <button type="button" class="btn btn-secondary" id="copyEmailBtn">
+          Copy Email
+        </button>
+        <a href="${PROFILE.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          GitHub (@${PROFILE.handle}) ↗
         </a>
       </div>
     </div>
   </div>
+
+  <!-- Music Prompt & Floating Mini Player ("cold/mess" by Prateek Kuhad) -->
+  <audio id="bgAudio" src="/audio/cold-mess.m4a" loop preload="metadata"></audio>
+
+  <div class="music-prompt" id="musicPrompt" role="dialog" aria-label="Background music prompt">
+    <div class="music-prompt-top">
+      <div class="music-disc is-spinning"></div>
+      <div>
+        <div class="music-prompt-title">Play my favourite song while scrolling?</div>
+        <div class="music-prompt-song">cold/mess</div>
+        <div class="music-prompt-artist">Prateek Kuhad</div>
+      </div>
+    </div>
+    <div class="music-prompt-actions">
+      <button type="button" class="music-btn-play" id="musicPlayBtn">Play Song ▶</button>
+      <button type="button" class="music-btn-skip" id="musicSkipBtn">No thanks</button>
+    </div>
+  </div>
+
+  <button type="button" class="music-mini-pill" id="musicMiniPill" aria-label="Toggle cold/mess music">
+    <span class="music-disc" id="miniDisc"></span>
+    <span id="miniLabel">cold/mess · Play ▶</span>
+  </button>
 `;
 
 /* =========================================================
@@ -743,6 +771,9 @@ const introTl = gsap.timeline({
     gsap.set(loader, { display: 'none' });
     document.body.style.overflow = '';
     ScrollTrigger.refresh();
+    window.setTimeout(() => {
+      document.getElementById('musicPrompt')?.classList.add('is-visible');
+    }, 350);
   },
 });
 
@@ -922,6 +953,62 @@ const talkModal = document.getElementById('talkModal');
 const talkCloseBtn = document.getElementById('talkCloseBtn');
 const talkTopics = document.querySelectorAll<HTMLButtonElement>('.talk-topic');
 const talkNote = document.getElementById('talkNote');
+const copyEmailBtn = document.getElementById('copyEmailBtn');
+
+copyEmailBtn?.addEventListener('click', () => {
+  void navigator.clipboard?.writeText(PROFILE.email);
+  copyEmailBtn.textContent = 'Copied ✓';
+  window.setTimeout(() => {
+    copyEmailBtn.textContent = 'Copy Email';
+  }, 1800);
+});
+
+/* =========================================================
+   BACKGROUND SONG PROMPT ("cold/mess" by Prateek Kuhad)
+   ========================================================= */
+const bgAudio = document.getElementById('bgAudio') as HTMLAudioElement | null;
+const musicPrompt = document.getElementById('musicPrompt');
+const musicPlayBtn = document.getElementById('musicPlayBtn');
+const musicSkipBtn = document.getElementById('musicSkipBtn');
+const musicMiniPill = document.getElementById('musicMiniPill');
+const miniDisc = document.getElementById('miniDisc');
+const miniLabel = document.getElementById('miniLabel');
+
+function syncMiniPlayer() {
+  if (!bgAudio || !miniDisc || !miniLabel) return;
+  const playing = !bgAudio.paused;
+  miniDisc.classList.toggle('is-spinning', playing);
+  miniLabel.textContent = playing ? 'cold/mess · Pause ⏸' : 'cold/mess · Play ▶';
+}
+
+function dismissPromptToMini() {
+  musicPrompt?.classList.remove('is-visible');
+  musicMiniPill?.classList.add('is-visible');
+  syncMiniPlayer();
+}
+
+musicPlayBtn?.addEventListener('click', () => {
+  if (bgAudio) {
+    bgAudio.volume = 0.45;
+    void bgAudio.play();
+  }
+  dismissPromptToMini();
+});
+
+musicSkipBtn?.addEventListener('click', () => {
+  dismissPromptToMini();
+});
+
+musicMiniPill?.addEventListener('click', () => {
+  if (!bgAudio) return;
+  if (bgAudio.paused) {
+    bgAudio.volume = 0.45;
+    void bgAudio.play();
+  } else {
+    bgAudio.pause();
+  }
+  syncMiniPlayer();
+});
 
 const TOPIC_NOTES: Record<string, string> = {
   'Full-Stack Web App': 'React, Next.js, TypeScript, Java backends & fast Vercel deployments.',
@@ -1134,6 +1221,10 @@ document.querySelectorAll<HTMLElement>('.reel-frame').forEach((frame) => {
     e.stopPropagation();
     video.muted = !video.muted;
     soundBtn.textContent = video.muted ? '🔇 Sound' : '🔊 Sound On';
+    if (!video.muted && bgAudio && !bgAudio.paused) {
+      bgAudio.pause();
+      syncMiniPlayer();
+    }
   });
 });
 
