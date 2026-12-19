@@ -379,21 +379,21 @@ export interface ReelItem {
 export const LIVERO_REELS: ReelItem[] = [
   {
     id: 'reel-1',
-    title: 'Livero Fresh · Reel 01',
+    title: 'Reels & Video Editing',
     tag: 'REEL #1',
     reelUrl: 'https://www.instagram.com/p/DhDu-uGTd9t/',
     videoSrc: '/reels/reel-1.mp4',
   },
   {
     id: 'reel-2',
-    title: 'Livero Fresh · Reel 02',
+    title: 'Brand Storytelling',
     tag: 'REEL #2',
     reelUrl: 'https://www.instagram.com/p/DhDInMrTY8e/',
     videoSrc: '/reels/reel-2.mp4',
   },
   {
     id: 'reel-3',
-    title: 'Livero Fresh · Reel 03',
+    title: 'Social Media Handling',
     tag: 'REEL #3',
     reelUrl: 'https://www.instagram.com/p/DezskVDThBP/',
     videoSrc: '/reels/reel-3.mp4',

@@ -541,16 +541,16 @@ app.innerHTML = `
       </div>
     </section>
 
-    <!-- Livero Fresh Reels Showcase -->
+    <!-- Social Media Handling & Reels Showcase -->
     <section class="reels-section" id="reels">
       <div class="container">
         <div class="section-header" data-reveal>
           <div>
-            <span class="eyebrow" style="margin-bottom:14px;">SOCIAL MEDIA MARKETING</span>
-            <h2 class="section-h2">Livero Fresh <span style="color:var(--orange);">Reels</span></h2>
+            <span class="eyebrow" style="margin-bottom:14px;">SOCIAL MEDIA HANDLING</span>
+            <h2 class="section-h2">Content &amp; <span style="color:var(--orange);">Reels</span></h2>
           </div>
           <a href="${PROFILE.instagramUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-magnetic>
-            @liverofresh.gkp ↗
+            Social Work ↗
           </a>
         </div>
 

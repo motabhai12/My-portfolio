@@ -1742,10 +1742,10 @@ button {
 
 .reel-title {
   font-family: var(--font-heading);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
   text-transform: uppercase;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .reel-tag {
@@ -1755,6 +1755,8 @@ button {
   border-radius: var(--radius-pill);
   background: var(--lime);
   border: 1.5px solid var(--green);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 @media (max-width: 960px) {
