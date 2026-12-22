@@ -51,9 +51,9 @@ const STACK_FOLDERS = [
     name: 'BACKEND & SYSTEMS',
     billing: '53+ GitHub Repos',
     metric: 'JAVA / NODE',
-    unit: 'APIs · UK Client Backend',
-    desc: 'Software Engineer at Synexera Pvt Ltd — contributed to the Synexera website and handled backend architecture & APIs for a UK-based client.',
-    included: ['Synexera Pvt Ltd · SE', 'UK-client backend delivery', 'Java & Node.js APIs', 'Clean, scalable code'],
+    unit: 'APIs · Databases · Auth',
+    desc: 'Beyond the frontend, I build solid backend services, REST APIs, e-commerce engines, HR platforms, and even custom HTTP protocols.',
+    included: ['Java & Node.js services', 'REST API architecture', 'E-commerce & portal flows', 'Clean, maintainable code'],
     tabIcon: '',
   },
   {
@@ -324,10 +324,10 @@ app.innerHTML = `
   <nav class="menu-overlay" id="menuOverlay" aria-label="Primary Navigation">
     <div class="menu-links">
       <a href="#top" class="menu-link"><span class="menu-link-num">01</span>HOME</a>
-      <a href="#experience" class="menu-link"><span class="menu-link-num">02</span>EXPERIENCE</a>
-      <a href="#projects" class="menu-link"><span class="menu-link-num">03</span>PROJECTS</a>
-      <a href="#services" class="menu-link"><span class="menu-link-num">04</span>WHAT I DO</a>
-      <a href="#stack" class="menu-link"><span class="menu-link-num">05</span>TECH STACK</a>
+      <a href="#projects" class="menu-link"><span class="menu-link-num">02</span>PROJECTS</a>
+      <a href="#services" class="menu-link"><span class="menu-link-num">03</span>WHAT I DO</a>
+      <a href="#stack" class="menu-link"><span class="menu-link-num">04</span>TECH STACK</a>
+      <a href="#faq" class="menu-link"><span class="menu-link-num">05</span>FAQ</a>
       <a href="#contact" class="menu-link"><span class="menu-link-num">06</span>LET'S TALK</a>
     </div>
     <div class="menu-footer">
@@ -476,23 +476,6 @@ app.innerHTML = `
         <div class="marquee-track reverse" style="gap:34px;">
           ${tickerHtml}
         </div>
-      </div>
-    </section>
-
-    <!-- Experience Section (Synexera Pvt Ltd) -->
-    <section class="experience-section" id="experience">
-      <div class="container">
-        <article class="exp-card stripes-light" data-reveal>
-          <div>
-            <span class="exp-badge">Experience · Software Engineer</span>
-            <h2 class="exp-role">Software Engineer</h2>
-            <div class="exp-company">Synexera Pvt Ltd</div>
-          </div>
-          <ul class="exp-points">
-            <li><span>Contributed to building and improving the <strong>Synexera</strong> official website with a clean, responsive UI.</span></li>
-            <li><span>Worked directly with a <strong>UK-based client</strong> on the <strong>backend engineering</strong> — designing APIs, server-side logic, and reliable data workflows.</span></li>
-          </ul>
-        </article>
       </div>
     </section>
 
